@@ -1081,28 +1081,600 @@ FUNCTIONS
                 filePath : file path
                 delim : delemeter
 
-DATA
-    alphaTokens = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', ...
-    ftPerMile = 5280
-    ftPerYard = 3
-    loCaseChars = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', ...
-    minInDay = 1440
-    minInHour = 60
-    numTokens = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
-    secInDay = 86400
-    secInHour = 3600
-    secInMinute = 60
-    secInMonth = 2628000.0
-    secInWeek = 604800
-    secInYear = 31536000
-    tokens = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', ...
-    typeFloat = 'float'
-    typeInt = 'int'
-    typeString = 'string'
 
-FILE
-    /usr/local/lib/python3.8/site-packages/matumizi/util.py
+## Documentation for mlutil module
 
+NAME
+    matumizi.mlutil
+
+DESCRIPTION
+	Various utilities for ML application
+
+CLASSES
+    builtins.object
+        CatLabelGenerator
+        Configuration
+        RollingStat
+        ShiftedDataGenerator
+        SupvLearningDataGenerator
+    
+    class CatLabelGenerator(builtins.object)
+     |  CatLabelGenerator(catValues, delim)
+     |  
+     |  label generator for categorical variables
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, catValues, delim)
+     |      initilizers
+     |      
+     |      Parameters
+     |              catValues : dictionary of categorical values
+     |              delim : delemeter
+     |  
+     |  getOrigLabels(self, indx)
+     |      get original labels
+     |      
+     |      Parameters:
+     |              indx : column index
+     |  
+     |  processRow(self, row)
+     |      encode row categorical values
+     |      
+     |      Parameters:
+     |              row : data row
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class Configuration(builtins.object)
+     |  Configuration(configFile, defValues, verbose=False)
+     |  
+     |  Configuration management. Supports default value, mandatory value and typed value.
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, configFile, defValues, verbose=False)
+     |      initializer
+     |      
+     |      Parameters
+     |              configFile : config file path
+     |              defValues : dictionary of default values
+     |              verbose : verbosity flag
+     |  
+     |  eitherOrIntConfig(self, firstName, secondName)
+     |      returns one of two int parameters       
+     |      
+     |      Parameters
+     |              firstName : first parameter name
+     |              secondName : second parameter name
+     |  
+     |  eitherOrStringConfig(self, firstName, secondName)
+     |      returns one of two string parameters    
+     |      
+     |      Parameters
+     |              firstName : first parameter name
+     |              secondName : second parameter name
+     |  
+     |  getBooleanConfig(self, name)
+     |      #get boolean param
+     |      
+     |      Parameters
+     |              name : config param name
+     |  
+     |  getFloatConfig(self, name)
+     |      get float param
+     |      
+     |      Parameters
+     |              name : config param name
+     |  
+     |  getFloatListConfig(self, name, delim=',')
+     |      get float list param
+     |      
+     |      Parameters
+     |              name : config param name
+     |              delim : delemeter
+     |  
+     |  getIntConfig(self, name)
+     |      get int param
+     |      
+     |      Parameters
+     |              name : config param name
+     |  
+     |  getIntListConfig(self, name, delim=',')
+     |      get int list param
+     |      
+     |      Parameters
+     |              name : config param name
+     |              delim : delemeter
+     |  
+     |  getStringConfig(self, name)
+     |      get string param
+     |      
+     |      Parameters
+     |              name : config param name
+     |  
+     |  getStringListConfig(self, name, delim=',')
+     |      get string list param
+     |      
+     |      Parameters
+     |              name : config param name
+     |              delim : delemeter
+     |  
+     |  handleDefault(self, name)
+     |      handles default
+     |      
+     |      Parameters
+     |              name : config param name
+     |  
+     |  isDefault(self, name)
+     |      true if the value is default    
+     |      
+     |      Parameters
+     |              name : config param name
+     |  
+     |  isNone(self, name)
+     |      true is value is None   
+     |      
+     |      Parameters
+     |              name : config param name
+     |  
+     |  override(self, configFile)
+     |      over ride configuration from file
+     |      
+     |      Parameters
+     |              configFile : override config file path
+     |  
+     |  setParam(self, name, value)
+     |      override individual configuration
+     |      
+     |      Parameters
+     |              name : config param name
+     |              value : config param value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class RollingStat(builtins.object)
+     |  RollingStat(wsize)
+     |  
+     |  stats for rolling windowt
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, wsize)
+     |      initializer
+     |      
+     |      Parameters
+     |              wsize : window size
+     |  
+     |  add(self, value)
+     |      add a value
+     |      
+     |      Parameters
+     |              value : value to add
+     |  
+     |  getSize(self)
+     |      return window size
+     |  
+     |  getStat(self)
+     |      get rolling window mean and std deviation
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class ShiftedDataGenerator(builtins.object)
+     |  ShiftedDataGenerator(types, tdata, addFact, multFact)
+     |  
+     |  transforms data for distribution shift
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, types, tdata, addFact, multFact)
+     |      initializer
+     |      
+     |      Parameters
+     |              types data types
+     |              tdata : 2D array
+     |              addFact ; factor for data shift
+     |              multFact ; factor for data scaling
+     |  
+     |  transform(self, tdata)
+     |      linear transforms data to create  distribution shift with random shift and scale
+     |      
+     |      Parameters
+     |              types : data types
+     |  
+     |  transformSpecified(self, tdata, sshift, scale)
+     |      linear transforms data to create  distribution shift shift specified shift and scale
+     |      
+     |      Parameters
+     |              types : data types
+     |              sshift : shift factor
+     |              scale : scale factor
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class SupvLearningDataGenerator(builtins.object)
+     |  SupvLearningDataGenerator(configFile)
+     |  
+     |  data generator for supervised learning
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, configFile)
+     |      initilizers
+     |      
+     |      Parameters
+     |              configFile : config file path
+     |  
+     |  catFe(self, i, cv, ft, feCatDist)
+     |      generate categorical feature
+     |      
+     |      Parameters
+     |              i : col index
+     |              cv : class value
+     |              ft : field data type
+     |              feCatDist : cat value distribution
+     |  
+     |  genClassifierData(self)
+     |      generates classifier data
+     |  
+     |  numFeToStr(self, fv, ft, prec)
+     |      nummeric feature value to string
+     |      
+     |      Parameters
+     |              fv : field value
+     |              ft : field data type
+     |              prec : precision
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+
+FUNCTIONS
+    
+    asNumpyArray(data)
+        converts to numpy array
+        
+        Parameters
+                data  : array
+    
+    binaryEcodeCategorical(values, value)
+        one hot binary encoding 
+        
+        Parameters
+                values : list of values
+                value : value to be replaced with 1
+    
+    blockShuffle(data, blockSize)
+        block shuffle   
+        
+        Parameters
+                data : list data
+                blockSize : block size
+    
+    cosineDistance(x, y)
+        cosine distance
+        
+        Parameters
+                x : first vector
+                y : second fvector
+    
+    cosineSimilarity(x, y)
+        cosine similarity
+        
+        Parameters
+                x : first vector
+                y : second fvector
+    
+    createAllOneHotVec(size)
+        create all one hot vectors
+        
+        Parameters
+                size : vector size and no of vectors
+    
+    createLabeledSeq(filePath, delim, index, tw)
+        Creates feature, label pair from 1D sequence data in file       
+        
+        Parameters
+                filePath : file path
+                delim : delemeter
+                index : column index
+                tw : no of features
+    
+    createOneHotVec(size, indx=-1)
+        random one hot vector
+        
+        Parameters
+                size : vector size
+                indx : one hot position
+    
+    
+    difference(data, interval=1)
+        takes difference in time series data
+        
+        Parameters
+                data :list data
+                interval : interval for difference
+    
+    digammaFun(n)
+        figamma function
+        
+        Parameters
+                n : number
+    
+    euclideanDistance(x, y)
+        euclidean distance
+        
+        Parameters
+                x : first vector
+                y : second fvector
+    
+    
+    extrColumns(arr, columns)
+        extracts columns
+        
+        Parameters
+                arr : 2D array
+                columns : columns
+    
+    fileSelFieldSubSeqModifierGen(filePath, column, offset, seqLen, modifier, precision, delim=',')
+        file record generator that superimposes given data in the specified segment of a column
+        
+        Parameters
+                filePath ; file path
+                column : column index 
+                offset : offset into column values
+                seqLen : length of subseq
+                modifier : data to be superimposed either list or a sampler object
+                precision : floating point precision
+                delim : delemeter
+    
+     
+    fromMultDimSeqToTabular(data, inpSize, seqLen)
+        Input shape (nrow, inpSize * seqLen) output shape(nrow * seqLen, inpSize)
+        
+        Parameters
+                data : 2D array
+                inpSize : each input size in sequence
+                seqLen : sequence length
+    
+    fromTabularToMultDimSeq(data, inpSize, seqLen)
+        Input shape (nrow * seqLen, inpSize)   output  shape (nrow, inpSize * seqLen) 
+        
+        Parameters
+                data : 2D array
+                inpSize : each input size in sequence
+                seqLen : sequence length
+    
+    genAlmostUniformDistr(size, nswap=50)
+        generate probability distribution
+        
+        Parameters
+                size : distr size
+                nswap : no of mass swaps
+    
+    generateBinDistribution(size, ntrue)
+        generate binary array with some elements set to 1
+        
+        Parameters
+                size : distr size
+                ntrue : no of true values
+    
+    getDataPartitions(tdata, types, columns=None)
+        partitions data with the given columns and random split point defined with predicates
+        
+        Parameters
+                tdata : 2D array
+                types : data typers
+                columns : column indexes
+    
+    harmonicNum(n)
+        harmonic number
+        
+        Parameters
+                n : number
+    
+    jaccardSimilarity(x, y, wx=1.0, wy=1.0)
+        jaccard similarity
+        
+        Parameters
+                x : first vector
+                y : second fvector
+                wx : weight for x
+                wy : weight for y
+    
+    jaccardSimilarityX(x, y)
+        jaccard similarity
+        
+        Parameters
+                x : first vector
+                y : second fvector
+    
+    levenshteinSimilarity(s1, s2)
+        Levenshtein similarity for strings
+        
+        Parameters
+                sx : first string
+                sy : second string
+    
+    loadDataFile(file, delim, cols, colIndices)
+        loads delim separated file and extracts columns
+        
+        Parameters
+                file : file path
+                delim : delemeter
+                cols : columns to use from file
+                colIndices ; columns to extract
+    
+    loadFeatDataFile(file, delim, cols)
+        loads delim separated file and extracts columns
+        
+        Parameters
+                file : file path
+                delim : delemeter
+                cols : columns to use from file
+    
+    manhattanDistance(x, y)
+        manhattan distance
+        
+        Parameters
+                x : first vector
+                y : second fvector
+    
+    minkowskiDistance(x, y, pValue)
+        minkowski distance
+        
+        Parameters
+                x : first vector
+                y : second fvector
+                pValue : power factor
+    
+    mutBinaryDistr(distr, nmut)
+        mutate binary distribution
+        
+        Parameters
+                distr : distr
+                nmut : no of mutations
+    
+    mutDistr(distr, shift, nswap=50)
+        mutates a probability distribution
+        
+        Parameters
+                distr distribution
+                shift : amount of shift for swap
+                nswap : no of mass swaps
+    
+    norm(values, po=2)
+        norm
+        
+        Parameters
+                values : list of values
+                po : power
+    
+    normalizeMatrix(data, norm, axis=1)
+        normalized each row of the matrix
+        
+        Parameters
+                data : 2D data
+                nporm : normalization method
+                axis : row or column
+    
+    nthRoot(value, nRoot)
+        nth root
+        
+        Parameters
+                value : data value
+                nRoot : root
+    
+    perfMetric(metric, yActual, yPred, clabels=None)
+        predictive model accuracy metric
+        
+        Parameters
+                metric : accuracy metric
+                yActual : actual values array
+                yPred : predicted values array
+                clabels : class labels
+    
+    randomWalk(size, start, lowStep, highStep)
+        random walk     
+        
+        Parameters
+                size : list data
+                start : initial position
+                lowStep : step min
+                highStep : step max
+    
+    scaleData(data, method)
+        scales feature data column wise
+        
+        Parameters
+                data : 2D array
+                method : scaling method
+    
+    scaleDataWithParams(data, method, scParams)
+        scales feature data column wise
+        
+        Parameters
+                data : 2D array
+                method : scaling method
+                scParams : scaling parameters
+    
+    scaleMinMax(rdata, minMax)
+        scales feature data column wise using min max values for each field
+        
+        Parameters
+                rdata : data array
+                minMax : ni, max and range for each column
+    
+    scaleMinMaxTabData(tdata, minMax)
+        for tabular scales feature data column wise using min max values for each field
+        
+        Parameters
+                tdata : 2D array
+                minMax : ni, max and range for each column
+    
+    shuffle(data, numShuffle)
+        shuffle data by randonm swapping
+        
+        Parameters
+                data : list data
+                numShuffle : no of pairwise swaps
+    
+    
+    squareRooted(x)
+        square root of sum square
+        
+        Parameters
+                x : data vector
+    
+    standardizeMatrix(data, axis=0)
+        standardizes each column of the matrix with mean and std deviation
+        
+        Parameters
+                data : 2D data
+                axis : row or column
+    
+    subSample(featData, clsData, subSampleRate, withReplacement)
+        subsample feature and class label data  
+        
+        Parameters
+                featData : 2D array of feature data
+                clsData : arrray of class labels
+                subSampleRate : fraction to be sampled
+                withReplacement : true if sampling with replacement
+    
 
 
 
