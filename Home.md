@@ -1675,6 +1675,959 @@ FUNCTIONS
                 subSampleRate : fraction to be sampled
                 withReplacement : true if sampling with replacement
     
+## Documentation for sampler module
+
+NAME
+    matumizi.sampler
+
+DESCRIPTION
+Sampling form various distributions
+ 
+CLASSES
+    builtins.object
+        AncestralSampler
+        BernoulliTrialSampler
+        CategoricalRejectSampler
+        ClusterSampler
+        CumDistr
+        DiscreteRejectSampler
+        DistrMixtureSampler
+        ExponentialSampler
+        GammaSampler
+        GaussianRejectSampler
+        JointNonParamRejectSampler
+        JointNormalSampler
+        LogNormalSampler
+        MetropolitanSampler
+        MultiVarNormalSampler
+        NonParamRejectSampler
+        NormalSampler
+        NormalSamplerWithTrendCycle
+        ParetoSampler
+        PermutationSampler
+        PoissonSampler
+        SpikeyDataSampler
+        TriangularRejectSampler
+        UniformCategoricalSampler
+        UniformNumericSampler
+    
+    class AncestralSampler(builtins.object)
+     |  AncestralSampler(parentDistr, childDistr, numChildren)
+     |  
+     |  ancestral sampler using conditional distribution
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, parentDistr, childDistr, numChildren)
+     |      initializer
+     |      
+     |      Parameters
+     |              parentDistr : parent distr
+     |              childDistr : childdren distribution dictionary
+     |              numChildren : no of children
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class BernoulliTrialSampler(builtins.object)
+     |  BernoulliTrialSampler(pr)
+     |  
+     |  bernoulli trial sampler return True or False
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, pr)
+     |      initializer
+     |      
+     |      Parameters
+     |              pr : probability
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class CategoricalRejectSampler(builtins.object)
+     |  CategoricalRejectSampler(*values)
+     |  
+     |  non parametric sampling for categorical attributes using given distribution based 
+     |  on rejection sampling
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, *values)
+     |      initializer
+     |      
+     |      Parameters
+     |              values : list of tuples which contains a categorical value and the corresponsding distr value
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class ClusterSampler(builtins.object)
+     |  ClusterSampler(clusters, *clustDistr)
+     |  
+     |  sample cluster and then sample member of sampled cluster
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, clusters, *clustDistr)
+     |      initializer
+     |      
+     |      Parameters
+     |              clusters : dictionary clusters
+     |              clustDistr : distr for clusters
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class CumDistr(builtins.object)
+     |  CumDistr(data, numBins=None)
+     |  
+     |  cumulative distr
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, data, numBins=None)
+     |      initializer
+     |      
+     |      Parameters
+     |              data : array
+     |              numBins : no of bins
+     |  
+     |  getDistr(self, value)
+     |      get cumulative distribution
+     |      
+     |      Parameters
+     |              value : value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class DiscreteRejectSampler(builtins.object)
+     |  DiscreteRejectSampler(xmin, xmax, step, *values)
+     |  
+     |  non parametric sampling for discrete values  using given distribution based 
+     |  on rejection sampling
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, xmin, xmax, step, *values)
+     |      initializer
+     |      
+     |      Parameters
+     |              xmin : min  value
+     |              xmax : max  value
+     |              step : discrete step
+     |              values : distr values
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class DistrMixtureSampler(builtins.object)
+     |  DistrMixtureSampler(mixtureWtDistr, *compDistr)
+     |  
+     |  distr mixture sampler
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, mixtureWtDistr, *compDistr)
+     |      initializer
+     |      
+     |      Parameters
+     |              mixtureWtDistr : sampler that returns index into sampler list
+     |              compDistr : sampler list
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class ExponentialSampler(builtins.object)
+     |  ExponentialSampler(rateOccur, maxSamp=None)
+     |  
+     |  returns interval between events
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, rateOccur, maxSamp=None)
+     |      initializer
+     |      
+     |      Parameters
+     |              rateOccur : rate of occurence
+     |              maxSamp : max limit on interval
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class GammaSampler(builtins.object)
+     |  GammaSampler(shape, scale)
+     |  
+     |  pareto sampler
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, shape, scale)
+     |      initializer
+     |      
+     |      Parameters
+     |              shape : shape
+     |              scale : scale
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class GaussianRejectSampler(builtins.object)
+     |  GaussianRejectSampler(mean, stdDev)
+     |  
+     |  gaussian sampling based on rejection sampling
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, mean, stdDev)
+     |      initializer
+     |      
+     |      Parameters
+     |              mean : mean
+     |              stdDev : std deviation
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  sampleAsIntValue(self)
+     |      sample as int value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class JointNonParamRejectSampler(builtins.object)
+     |  JointNonParamRejectSampler(xmin, xbinWidth, xnbin, ymin, ybinWidth, ynbin, *values)
+     |  
+     |  non parametric sampling using given distribution based on rejection sampling
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, xmin, xbinWidth, xnbin, ymin, ybinWidth, ynbin, *values)
+     |      initializer
+     |      
+     |      Parameters
+     |              xmin : min  value for x
+     |              xbinWidth : bin width for x
+     |              xnbin : no of bins for x
+     |              ymin : min  value for y
+     |              ybinWidth : bin width for y
+     |              ynbin : no of bins for y
+     |              values : distr values
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class JointNormalSampler(builtins.object)
+     |  JointNormalSampler(*values)
+     |  
+     |  joint normal sampler
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, *values)
+     |      initializer
+     |      
+     |      Parameters
+     |              values : 2 mean values followed by 4 values for covar matrix
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class LogNormalSampler(builtins.object)
+     |  LogNormalSampler(mean, stdDev)
+     |  
+     |  log normal sampler
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, mean, stdDev)
+     |      initializer
+     |      
+     |      Parameters
+     |              mean : mean
+     |              stdDev : std deviation
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class MetropolitanSampler(builtins.object)
+     |  MetropolitanSampler(propStdDev, min, binWidth, values)
+     |  
+     |  metropolitan sampler
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, propStdDev, min, binWidth, values)
+     |      initializer
+     |      
+     |      Parameters
+     |              propStdDev : proposal distr std dev
+     |              min : min domain value for target distr
+     |              binWidth : bin width
+     |              values : target distr values
+     |  
+     |  initialize(self)
+     |      initialize
+     |  
+     |  proposalSample(self, skip)
+     |      sample from proposal distribution
+     |      
+     |      Parameters
+     |              skip : no of samples to skip
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  samplePropsal(self)
+     |      sample from proposal distr
+     |  
+     |  setGlobalProposalDistr(self, globPropStdDev, proposalChoiceThreshold)
+     |      set custom proposal distribution
+     |      
+     |      Parameters
+     |              globPropStdDev : global proposal distr std deviation
+     |              proposalChoiceThreshold : threshold for using global proposal distribution
+     |  
+     |  setMixtureProposal(self, globPropStdDev, mixtureThreshold)
+     |      mixture proposal
+     |      
+     |      Parameters
+     |              globPropStdDev : global proposal distr std deviation
+     |              mixtureThreshold : threshold for using global proposal distribution
+     |  
+     |  setProposalDistr(self, propsalDistr)
+     |      set custom proposal distribution
+     |      
+     |      Parameters
+     |              propsalDistr : proposal distribution
+     |  
+     |  subSample(self, skip)
+     |      sub sample
+     |      
+     |      Parameters
+     |              skip : no of samples to skip
+     |  
+     |  targetSample(self, nextSample)
+     |      target sample
+     |      
+     |      Parameters
+     |              nextSample : proposal distr sample
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class MultiVarNormalSampler(builtins.object)
+     |  MultiVarNormalSampler(numVar, *values)
+     |  
+     |  muti variate normal sampler
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, numVar, *values)
+     |      initializer
+     |      
+     |      Parameters
+     |              numVar : no of variables
+     |              values : numVar mean values followed by numVar x numVar values for covar matrix
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class NonParamRejectSampler(builtins.object)
+     |  NonParamRejectSampler(xmin, binWidth, *values)
+     |  
+     |  non parametric sampling using given distribution based on rejection sampling
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, xmin, binWidth, *values)
+     |      initializer
+     |      
+     |      Parameters
+     |              xmin : min  value
+     |              binWidth : bin width
+     |              values : distr values
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  sampleAsFloat(self)
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class NormalSampler(builtins.object)
+     |  NormalSampler(mean, stdDev)
+     |  
+     |  normal sampler
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, mean, stdDev)
+     |      initializer
+     |      
+     |      Parameters
+     |              mean : mean
+     |              stdDev : std deviation
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  sampleAsIntValue(self)
+     |      set True to sample as int
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class NormalSamplerWithTrendCycle(builtins.object)
+     |  NormalSamplerWithTrendCycle(mean, stdDev, dmean, cycle, step=1)
+     |  
+     |  normal sampler with cycle and trend
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, mean, stdDev, dmean, cycle, step=1)
+     |      initializer
+     |      
+     |      Parameters
+     |              mean : mean
+     |              stdDev : std deviation
+     |              dmean : trend delta
+     |              cycle : cycle values wrt base mean
+     |              step : adjustment step for cycle and trend
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class ParetoSampler(builtins.object)
+     |  ParetoSampler(mode, shape)
+     |  
+     |  pareto sampler
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, mode, shape)
+     |      initializer
+     |      
+     |      Parameters
+     |              mode : mode
+     |              shape : shape
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class PermutationSampler(builtins.object)
+     |  permutation sampler by shuffling a list
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self)
+     |      initialize
+     |  
+     |  sample(self)
+     |      sample new permutation
+     |  
+     |  ----------------------------------------------------------------------
+     |  Static methods defined here:
+     |  
+     |  createSamplerWithRange(minv, maxv, *numShuffles)
+     |      creator with ramge min and max
+     |      
+     |      Parameters
+     |              minv : min of range
+     |              maxv : max of range
+     |              numShuffles : no of shuffles or range of no of shuffles
+     |  
+     |  createSamplerWithValues(values, *numShuffles)
+     |      creator with values
+     |      
+     |      Parameters
+     |              values : list data
+     |              numShuffles : no of shuffles or range of no of shuffles
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class PoissonSampler(builtins.object)
+     |  PoissonSampler(rateOccur, maxSamp)
+     |  
+     |  poisson sampler returns number of events
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, rateOccur, maxSamp)
+     |      initializer
+     |      
+     |      Parameters
+     |              rateOccur : rate of occurence
+     |              maxSamp : max limit on no of samples
+     |  
+     |  calculatePr(self, numOccur)
+     |      calulates probability
+     |      
+     |      Parameters
+     |              numOccur : no of occurence
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class SpikeyDataSampler(builtins.object)
+     |  SpikeyDataSampler(intvMean, intvScale, distr, spikeValueMean, spikeValueStd, spikeMaxDuration, baseValue=0)
+     |  
+     |  samples spikey data
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, intvMean, intvScale, distr, spikeValueMean, spikeValueStd, spikeMaxDuration, baseValue=0)
+     |      initializer
+     |      
+     |      Parameters
+     |              intvMean : interval mean
+     |              intvScale : interval std dev
+     |              distr : type of distr for interval
+     |              spikeValueMean : spike value mean
+     |              spikeValueStd : spike value std dev
+     |              spikeMaxDuration : max duration for spike
+     |              baseValue : base or offset value
+     |  
+     |  sample(self)
+     |      sample new value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class TriangularRejectSampler(builtins.object)
+     |  TriangularRejectSampler(xmin, xmax, vertexValue, vertexPos=None)
+     |  
+     |  non parametric sampling using triangular distribution based on rejection sampling
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, xmin, xmax, vertexValue, vertexPos=None)
+     |      initializer
+     |      
+     |      Parameters
+     |              xmin : min  value
+     |              xmax : max  value
+     |              vertexValue : distr value at vertex
+     |              vertexPos : vertex pposition
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class UniformCategoricalSampler(builtins.object)
+     |  UniformCategoricalSampler(cvalues)
+     |  
+     |  uniform sampler for categorical values
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, cvalues)
+     |      initializer
+     |      
+     |      Parameters
+     |              cvalues : categorical value list
+     |  
+     |  isNumeric(self)
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class UniformNumericSampler(builtins.object)
+     |  UniformNumericSampler(minv, maxv)
+     |  
+     |  uniform sampler for numerical values
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, minv, maxv)
+     |      initializer
+     |      
+     |      Parameters
+     |              minv : min value
+     |              maxv : max value
+     |  
+     |  isNumeric(self)
+     |      returns true
+     |  
+     |  sample(self)
+     |      samples value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+
+FUNCTIONS
+    addNoiseCat(value, values, noise)
+        add noise to categorical value i.e with some probability change value
+        
+        Parameters
+                value : cat value
+                values : cat values
+                noise : noise level fraction
+    
+    addNoiseNum(value, sampler)
+        add noise to numeric value
+        
+        Parameters
+                value : base value
+                sampler : sampler for noise
+    
+    createSampler(data)
+        create sampler
+        
+        Parameters
+                data : sampler description
+    
+    distrUniformWithRanndom(total, numItems, noiseLevel)
+        uniformly distribute with some randomness and preserves total
+        
+        Parameters
+                total : total count
+                numItems : no of bins
+                noiseLevel : noise level fraction
+    
+    isEventSampled(threshold, maxv=100)
+        sample event which occurs if sampled below threshold
+        
+        Parameters
+                threshold : threshold for sampling
+                maxv : maximum values
+    
+    minLimit(val, minv)
+        min limit
+        
+        Parameters
+                val : value
+                minv : min limit
+    
+    randIndex(lData)
+        random index of a list
+        
+        Parameters
+                lData : list data
+    
+    randomFloat(low, high)
+        sample float within range
+        
+        Parameters
+                low : low valuee
+                high : high valuee
+    
+    randomInt(minv, maxv)
+        sample int within range
+        
+        Parameters
+                minv : low valuee
+                maxv : high valuee
+    
+    randomNormSampled(mean, sd)
+        sample float from normal
+        
+        Parameters
+                mean : mean
+                sd : std deviation
+    
+    randomNormSampledList(mean, sd, size)
+        sample float list from normal 
+        
+        Parameters
+                mean : mean
+                sd : std deviation
+                size : size of list to be returned
+    
+    randomSampledList(sampler, size)
+        sample list from given sampler 
+        
+        Parameters
+                sampler : sampler object
+                size : size of list to be returned
+    
+    randomUniformSampled(low, high)
+        sample float within range
+        
+        Parameters
+                low : low value
+                high : high value
+    
+    randomUniformSampledList(low, high, size)
+        sample floats within range to create list
+        
+        Parameters
+                low : low value
+                high : high value
+                size ; size of list to be returned
+    
+    rangeLimit(val, minv, maxv)
+        range limit
+        
+        Parameters
+                val : value
+                minv : min limit
+                maxv : max limit
+    
+    sampleBinaryEvents(events, probPercent)
+        sample binary events
+        
+        Parameters
+                events : two events
+                probPercent : probability as percentage
+    
+    sampleFloatFromBase(value, dev)
+        sample float wrt base
+        
+        Parameters
+                value : base value
+                dev : deviation
+    
+    sampleFromBase(value, dev)
+        sample int wrt base
+        
+        Parameters
+                value : base value
+                dev : deviation
+    
+    sampleUniform(minv, maxv)
+        sample int within range
+        
+        Parameters
+                minv ; int min limit
+                maxv : int max limit
+    
+    sampleWithReplace(data, sampSize)
+        sample with replacement
+        
+        Parameters
+                data : array
+                sampSize : sample size
+
 
 
 
