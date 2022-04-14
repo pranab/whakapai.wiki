@@ -2629,8 +2629,267 @@ FUNCTIONS
                 sampSize : sample size
 
 
+## Documentation for stats module
+
+NAME
+    matumizi.stats
+
+DESCRIPTION
+Statistical utility
+
+CLASSES
+    builtins.object
+        CatHistogram
+        Histogram
+        RunningStat
+        SlidingWindowStat
+    
+    class CatHistogram(builtins.object)
+     |  Methods defined here:
+     |  
+     |  __init__(self)
+     |      initializer
+     |  
+     |  add(self, value)
+     |      adds a value to a bin
+     |      
+     |      Parameters
+     |              x : x value
+     |  
+     |  getDistr(self)
+     |      get distribution
+     |  
+     |  getEntropy(self)
+     |      get entropy
+     |  
+     |  getMode(self)
+     |      get mode
+     |  
+     |  getUniqueValues(self)
+     |      get unique values
+     |  
+     |  normalize(self)
+     |      normalize
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class Histogram(builtins.object)
+     |  Histogram(min, binWidth)
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, min, binWidth)
+     |      initializer
+     |      
+     |              Parameters
+     |                      min : min x
+     |                      binWidth : bin width
+     |  
+     |  add(self, value)
+     |      adds a value to a bin
+     |      
+     |              Parameters
+     |                      value : value
+     |  
+     |  boundedValue(self, x)
+     |      return x bounde by min and max  
+     |      
+     |              Parameters
+     |                      x : x value
+     |  
+     |  cumDistr(self)
+     |      cumulative dists
+     |  
+     |  cumValue(self, x)
+     |      return a cumulative bin value   
+     |      
+     |              Parameters
+     |                      x : x value
+     |  
+     |  getMinMax(self)
+     |      returns x min and x max
+     |  
+     |  initialize(self)
+     |      set y values to 0
+     |  
+     |  max(self)
+     |      return max bin value
+     |  
+     |  normalize(self)
+     |      normalize  bin counts
+     |  
+     |  percentile(self, percent)
+     |      return value corresponding to a percentile
+     |      
+     |              Parameters
+     |                      percent : percentile value
+     |  
+     |  value(self, x)
+     |      return a bin value      
+     |      
+     |              Parameters
+     |                      x : x value
+     |  
+     |  ----------------------------------------------------------------------
+     |  Class methods defined here:
+     |  
+     |  createInitialized(min, binWidth, values) from builtins.type
+     |      create histogram instance
+     |      
+     |              Parameters
+     |                      min : min x
+     |                      binWidth : bin width
+     |                      values : y values
+     |  
+     |  createUninitialized(min, max, binWidth) from builtins.type
+     |      create histogram instance with no y values
+     |      
+     |              Parameters
+     |                      min : min x
+     |                      max : max x
+     |                      binWidth : bin width
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class RunningStat(builtins.object)
+     |  running stat class
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self)
+     |      initializer
+     |  
+     |  add(self, value)
+     |      adds new value
+     |      
+     |      Parameters
+     |              value : value to add
+     |  
+     |  addGetStat(self, value)
+     |      calculate mean and std deviation with new value added
+     |      
+     |      Parameters
+     |              value : value to add
+     |  
+     |  getCount(self)
+     |      return count
+     |  
+     |  getStat(self)
+     |      return mean and std deviation
+     |  
+     |  getState(self)
+     |      return state
+     |  
+     |  ----------------------------------------------------------------------
+     |  Static methods defined here:
+     |  
+     |  create(count, sum, sumSq)
+     |      creates iinstance       
+     |      
+     |              Parameters
+     |                      sum : sum of values
+     |                      sumSq : sum of valure squared
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class SlidingWindowStat(builtins.object)
+     |  sliding window stats
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self)
+     |      initializer
+     |  
+     |  add(self, value)
+     |      adds new value
+     |      
+     |      Parameters
+     |              value : value to add
+     |  
+     |  addGetStat(self, value)
+     |      calculate mean and std deviation with new value added
+     |  
+     |  getCount(self)
+     |      return count
+     |  
+     |  getCurSize(self)
+     |      return count
+     |  
+     |  getStat(self)
+     |      calculate mean and std deviation
+     |  
+     |  getState(self)
+     |      return state
+     |  
+     |  ----------------------------------------------------------------------
+     |  Static methods defined here:
+     |  
+     |  create(values, sum, sumSq)
+     |      creates iinstance       
+     |      
+     |              Parameters
+     |                      sum : sum of values
+     |                      sumSq : sum of valure squared
+     |  
+     |  createEmpty(count)
+     |      creates iinstance       
+     |      
+     |              Parameters
+     |                      count : count of values
+     |  
+     |  initialize(values)
+     |      creates iinstance       
+     |      
+     |              Parameters
+     |                      values : list of values
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+
+FUNCTIONS
+    basicStat(ldata)
+        mean and std dev
+        
+        Parameters
+                ldata : list of values
+    
+    getFileColumnStat(filePath, col, delem=',')
+        gets stats for a file column
+        
+        Parameters
+                filePath : file path
+                col : col index
+                delem : field delemter
 
 
+## Documentation for dap module
 
 
 
