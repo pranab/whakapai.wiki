@@ -1,4 +1,4 @@
-# Documentation for matumizi package
+# API Documentation for matumizi package
 
 ## Documentation for util module
 
@@ -2889,7 +2889,968 @@ FUNCTIONS
                 delem : field delemter
 
 
-## Documentation for dap module
+## Documentation for daexp module
+
+NAME
+    matumizi.daexp
+
+DESCRIPTION
+Data exploration 
+
+CLASSES
+    builtins.object
+        DataExplorer
+        DataSetMetaData
+    
+    class DataExplorer(builtins.object)
+     |  DataExplorer(verbose=True)
+     |  
+     |  various data exploration functions
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, verbose=True)
+     |      initialize
+     |      
+     |      Parameters
+     |              verbose : True for verbosity
+     |  
+     |  addDataFrameBinaryData(self, filePath, *columns)
+     |      add binary columns from a data frame
+     |      
+     |      Parameters
+     |              filePath : path of file with data
+     |              columns : indexes followed by column names or column names
+     |  
+     |  addDataFrameCatData(self, df, *columns)
+     |      add categorical columns from a data frame
+     |      
+     |      Parameters
+     |              df : data frame with data
+     |              columns : indexes followed by column names or column names
+     |  
+     |  addDataFrameData(self, df, numeric, *columns)
+     |      add columns from a data frame
+     |      
+     |      Parameters
+     |              df : data frame with data
+     |              numeric : True if numeric False in binary
+     |              columns : indexes followed by column names or column names
+     |  
+     |  addDataFrameNumericData(self, filePath, *columns)
+     |      add numeric columns from a data frame
+     |      
+     |      Parameters
+     |              filePath : path of file with data
+     |              columns : indexes followed by column names or column names
+     |  
+     |  addFileBinaryData(self, filePath, *columns)
+     |      add binary columns from a file
+     |      
+     |      Parameters
+     |              filePath : path of file with data
+     |              columns : indexes followed by column names or column names
+     |  
+     |  addFileCatData(self, filePath, *columns)
+     |      add categorical columns from a file
+     |      
+     |      Parameters
+     |              filePath : path of file with data
+     |              columns : indexes followed by column names or column names
+     |  
+     |  addFileData(self, filePath, numeric, *columns)
+     |      add columns from a file
+     |      
+     |      Parameters
+     |              filePath : path of file with data
+     |              numeric : True if numeric False in binary
+     |              columns : indexes followed by column names or column names
+     |  
+     |  addFileNumericData(self, filePath, *columns)
+     |      add numeric columns from a file
+     |      
+     |      Parameters
+     |              filePath : path of file with data
+     |              columns : indexes followed by column names or column names
+     |  
+     |  addListBinaryData(self, ds, name)
+     |      add binary data from a list
+     |      
+     |      Parameters
+     |              ds : list with data
+     |              name : name of data set
+     |  
+     |  addListCatData(self, ds, name)
+     |      add categorical list data
+     |      
+     |      Parameters
+     |              ds : list with data
+     |              name : name of data set
+     |  
+     |  addListData(self, ds, numeric, name)
+     |      adds list data
+     |      
+     |      Parameters
+     |              ds : list with data
+     |              numeric : True if numeric False in binary
+     |              name : name of data set
+     |  
+     |  addListNumericData(self, ds, name)
+     |      add numeric data from a list
+     |      
+     |      Parameters
+     |              ds : list with data
+     |              name : name of data set
+     |  
+     |  addNote(self, ds, note)
+     |      get data
+     |      
+     |      Parameters
+     |              ds : data set name or list or numpy array with data
+     |              note: note text
+     |  
+     |  approxEntropy(self, ds, m, r)
+     |      gets apprx entroty of time series (ref: wikipedia)
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              m:  length of compared run of data
+     |              r: filtering level
+     |  
+     |  deTrend(self, ds, trend, doPlot=False)
+     |      de trend
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              ternd : trend data
+     |              doPlot: true if plotting needed
+     |  
+     |  ensureSameSize(self, dlist)
+     |      ensures all data sets are of same size
+     |      
+     |      Parameters
+     |              dlist : data source list
+     |  
+     |  fitLinearReg(self, dsx, ds, doPlot=False)
+     |      fit  linear regression 
+     |      
+     |      Parameters
+     |              dsx: x data set name or None
+     |              ds: data set name or list or numpy array
+     |              doPlot: true if plotting needed
+     |  
+     |  fitSiegelRobustLinearReg(self, ds, doPlot=False)
+     |      siegel robust linear regression fit based on median
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              doPlot: true if plotting needed
+     |  
+     |  fitTheilSenRobustLinearReg(self, ds, doPlot=False)
+     |      thiel sen  robust linear fit regression based on median
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              doPlot: true if plotting needed
+     |  
+     |  getAnovaCorr(self, ds1, ds2, grByCol, sigLev=0.05)
+     |      anova correlation for  numerical categorical    
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              grByCol : group by column
+     |              sigLev: statistical significance level
+     |  
+     |  getAnyData(self, ds)
+     |      get any data
+     |      
+     |      Parameters
+     |              ds : data set name or list  with data
+     |  
+     |  getAutoCorr(self, ds, lags, alpha=0.05)
+     |      gets auts correlation
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              lags: num of lags
+     |              alpha: confidence level
+     |  
+     |  getCatAllCharCounts(self, ds)
+     |      gets alphabetic, numeric and special char count list
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatAlphaCharCounts(self, ds)
+     |      gets alphabetic char count list
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatAlphaNumValueCounts(self, ds)
+     |      gets alpha numeric value count
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatAlphaValueCounts(self, ds)
+     |      gets alphabetic value count
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatData(self, ds)
+     |      get categorical data
+     |      
+     |      Parameters
+     |              ds : data set name or list  with data
+     |  
+     |  getCatNumCharCounts(self, ds)
+     |      gets numeric char count list
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatNumValueCounts(self, ds)
+     |      gets numeric value count
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatUniqueValueCounts(self, ds, maxCnt=10)
+     |      gets unique categorical values and counts
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              maxCnt: max value count pairs to return
+     |  
+     |  getChiSqCorr(self, ds1, ds2, sigLev=0.05)
+     |      chi square correlation for  categorical data pair
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  getConTab(self, ds1, ds2)
+     |      get contingency table for categorical data pair
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |  
+     |  getCovar(self, *dsl)
+     |      gets covariance
+     |      
+     |      Parameters
+     |              dsl: list of data set name or list or numpy array
+     |  
+     |  getCrossCorr(self, ds1, ds2)
+     |      gets cross correlation
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |  
+     |  getCumFreqDistr(self, ds, nbins=20)
+     |      get cumulative freq distribution
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              nbins: num of bins
+     |  
+     |  getDataType(self, col)
+     |      get data type 
+     |      
+     |      Parameters
+     |              col : contains data array like
+     |  
+     |  getDiffSdNoisiness(self, ds)
+     |      get noisiness based on std dev of first order difference
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getDifference(self, ds, order, doPlot=False)
+     |      gets difference of given order
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              order: order of difference
+     |              doPlot : True for plot
+     |  
+     |  getEntropy(self, ds, nbins=10)
+     |      get entropy
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              nbins: num of bins
+     |  
+     |  getExtremeValue(self, ds, ensamp, nsamp, polarity, doPlotDistr, nbins=20)
+     |      get histogram
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              ensamp: num of samples for extreme values
+     |              nsamp: num of samples
+     |              polarity: max or min
+     |              doPlotDistr: plot distr
+     |              nbins: num of bins
+     |  
+     |  getFourierTransform(self, ds)
+     |      gets fast fourier transform
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getFreqDistr(self, ds, nbins=20)
+     |      get histogram
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              nbins: num of bins
+     |  
+     |  getGausianMixture(self, ncomp, cvType, ninit, *dsl)
+     |      finds gaussian mixture parameters
+     |      
+     |      Parameters
+     |              ncomp : num of gaussian componenets
+     |              cvType : co variance type
+     |              ninit: num of intializations
+     |              dsl: list of data set name or list or numpy array
+     |  
+     |  getGreaterThanValues(self, ds, cvalue)
+     |      gets values greater than given value
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              cvalue: condition value
+     |  
+     |  getGroupByData(self, ds, gds)
+     |      group by 
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              gds: group by data set name or list or numpy array
+     |  
+     |  getHurstExp(self, ds, kind, doPlot=True)
+     |      gets Hurst exponent of time series
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              kind: kind of data change, random_walk, price
+     |              doPlot: True for plot
+     |  
+     |  getKendalRankCorr(self, ds1, ds2, sigLev=0.05)
+     |      kendall’s tau, a correlation measure for ordinal data
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  getKmeansCluster(self, nclust, ninit, *dsl)
+     |      gets cluster parameters
+     |      
+     |      Parameters
+     |              nclust : num of clusters
+     |              ninit: num of intializations
+     |              dsl: list of data set name or list or numpy array
+     |  
+     |  getLessThanValues(self, ds, cvalue)
+     |      gets values less than given value
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              cvalue: condition value
+     |  
+     |  getMaRmseNoisiness(self, ds, wsize=5)
+     |      gets noisiness based on RMSE with moving average
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              wsize : window size
+     |  
+     |  getMaxRelMinRedFeatures(self, fdst, tdst, nfeatures, nbins=10)
+     |      get top n features based on max relevance and min redudancy     algorithm
+     |      
+     |      Parameters
+     |              fdst: list of pair of data set name or list or numpy array and data type
+     |              tdst: target data set name or list or numpy array and data type (cat for classification num for regression)
+     |              nfeatures : desired no of features
+     |              nbins : no of bins for numerical data
+     |  
+     |  getMutualInfo(self, ds1, ds2, nbins=10)
+     |      get mutual information
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              nbins: num of bins
+     |  
+     |  getNotes(self, ds)
+     |      get data
+     |      
+     |      Parameters
+     |              ds : data set name or list or numpy array with data
+     |  
+     |  getNullCount(self, ds)
+     |      get count of null fields
+     |      
+     |      Parameters
+     |              ds : data set name or list or numpy array with data
+     |  
+     |  getNumCatMutualInfo(self, nds, cds, nbins=10)
+     |      get mutiual information between numeric and categorical data
+     |      
+     |      Parameters
+     |              nds: numeric data set name or list or numpy array
+     |              cds: categoric data set name or list 
+     |              nbins: num of bins
+     |  
+     |  getNumericData(self, ds)
+     |      get numeric data
+     |      
+     |      Parameters
+     |              ds : data set name or list or numpy array with data
+     |  
+     |  getOutliersWithCovarDeterminant(self, contamination, *dsl)
+     |      gets outliers using covariance determinan
+     |      
+     |      Parameters
+     |              contamination : proportion of outliers in the data set
+     |              dsl: list of data set name or list or numpy array
+     |  
+     |  getOutliersWithIsoForest(self, contamination, *dsl)
+     |      finds outliers using isolation forest
+     |      
+     |      Parameters
+     |              contamination : proportion of outliers in the data set
+     |              dsl: list of data set name or list or numpy array
+     |  
+     |  getOutliersWithLocalFactor(self, contamination, *dsl)
+     |      gets outliers using local outlier factor
+     |      
+     |      Parameters
+     |              contamination : proportion of outliers in the data set
+     |              dsl: list of data set name or list or numpy array
+     |  
+     |  getOutliersWithSupVecMach(self, nu, *dsl)
+     |      gets outliers using one class svm
+     |      
+     |      Parameters
+     |              nu : upper bound on the fraction of training errors and a lower bound of the fraction of support vectors
+     |              dsl: list of data set name or list or numpy array
+     |  
+     |  getParAutoCorr(self, ds, lags, alpha=0.05)
+     |      gets partial auts correlation
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              lags: num of lags
+     |              alpha: confidence level
+     |  
+     |  getPearsonCorr(self, ds1, ds2, sigLev=0.05)
+     |      gets pearson correlation coefficient 
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |  
+     |  getPercentile(self, ds, value)
+     |      gets percentile
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              value: the value
+     |  
+     |  getPointBiserialCorr(self, ds1, ds2, sigLev=0.05)
+     |      point biserial  correlation  between binary and numeric
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  getPrincComp(self, ncomp, *dsl)
+     |      finds pricipal componenet parameters
+     |      
+     |      Parameters
+     |              ncomp : num of pricipal componenets
+     |              dsl: list of data set name or list or numpy array
+     |  
+     |  getRegFit(self, xvalues, yvalues, slope, intercept)
+     |      gets fitted line and residue
+     |      
+     |      Parameters
+     |              x : x values
+     |              y : y values
+     |              slope : regression slope
+     |              intercept : regressiob intercept
+     |  
+     |  getRelEntropy(self, ds1, ds2, nbins=10)
+     |      get relative entropy or KL divergence
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              nbins: num of bins
+     |  
+     |  getSpearmanRankCorr(self, ds1, ds2, sigLev=0.05)
+     |      gets spearman correlation coefficient
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  getStats(self, ds, nextreme=5)
+     |      gets summary statistics
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              nextreme: num of extreme values
+     |  
+     |  getStatsCat(self, ds)
+     |      gets summary statistics for categorical data
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getSubsequenceOutliersWithDissimilarity(self, subSeqSize, ds)
+     |      gets subsequence outlier with subsequence pairwise disimilarity
+     |      
+     |      Parameters
+     |              subSeqSize : sub sequence size
+     |              ds: data set name or list or numpy array
+     |  
+     |  getTimeSeriesComponents(self, ds, model, freq, summaryOnly, doPlot=False)
+     |      extracts trend, cycle and residue components of time series
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              model : model type
+     |              freq : seasnality period
+     |              summaryOnly : True if only summary needed in output
+     |              doPlot: true if plotting needed
+     |  
+     |  getTrend(self, ds, doPlot=False)
+     |      get trend
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              doPlot: true if plotting needed
+     |  
+     |  getTwoCatMutualInfo(self, cds1, cds2)
+     |      get mutiual information between 2 categorical data sets
+     |      
+     |      Parameters
+     |              cds1 : categoric data set name or list 
+     |              cds2 : categoric data set name or list
+     |  
+     |  getUniqueValueCounts(self, ds, maxCnt=10)
+     |      gets unique values and counts
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              maxCnt; max value count pairs to return
+     |  
+     |  getValueAtPercentile(self, ds, percent)
+     |      gets value at percentile
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              percent: percentile
+     |  
+     |  getValueRangePercentile(self, ds, value1, value2)
+     |      gets percentile
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              value1: first value
+     |              value2: second value
+     |  
+     |  isMonotonicallyChanging(self, ds)
+     |      checks if monotonically increasing or decreasing
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  loadCatFloatDataFrame(self, ds1, ds2)
+     |      loads float and cat data into data frame
+     |      
+     |      Parameters
+     |              ds1: data set name or list
+     |              ds2: data set name or list or numpy array
+     |  
+     |  oneSpaceEntropy(self, ds, scaMethod='zscale')
+     |      gets one space  entroty  (ref:  Estimating mutual information by Kraskov)
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  plot(self, ds, yscale=None)
+     |      plots data
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              yscale: y scale
+     |  
+     |  plotAutoCorr(self, ds, lags, alpha, diffOrder=0)
+     |      plots auto correlation
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              lags: num of lags
+     |              alpha: confidence level
+     |  
+     |  plotCrossCorr(self, ds1, ds2, normed, lags)
+     |      plots cross correlation 
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              normed: If True, input vectors are normalised to unit 
+     |              lags: num of lags
+     |  
+     |  plotHist(self, ds, cumulative, density, nbins=20)
+     |      plots histogram
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              cumulative : True if cumulative
+     |              density : True to normalize for probability density
+     |              nbins : no of bins
+     |  
+     |  plotParAcf(self, ds, lags, alpha)
+     |      partial auto correlation
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              lags: num of lags
+     |              alpha: confidence level
+     |  
+     |  plotRegFit(self, x, y, slope, intercept)
+     |      plot linear rgeression fit line
+     |      
+     |      Parameters
+     |              x : x values
+     |              y : y values
+     |              slope : slope
+     |              intercept : intercept
+     |  
+     |  plotZoomed(self, ds, beg, end, yscale=None)
+     |      plots zoomed data
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              beg: begin offset
+     |              end: end offset
+     |              yscale: y scale
+     |  
+     |  print(self, ds)
+     |      prunt data
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  queryDataFrameData(self, df, *columns)
+     |      query column data type  from a data frame
+     |      
+     |      Parameters
+     |              df : data frame with data
+     |              columns : indexes followed by column name or column names
+     |  
+     |  queryFileData(self, filePath, *columns)
+     |      query column data type  from a data file
+     |      
+     |      Parameters
+     |              filePath : path of file with data
+     |              columns : indexes followed by column names or column names
+     |  
+     |  remData(self, ds)
+     |      removes data set
+     |      
+     |      Parameters
+     |              ds : data set name
+     |  
+     |  restore(self, filePath)
+     |      restore checkpoint
+     |      
+     |      Parameters
+     |              filePath : path of file from where to store
+     |  
+     |  save(self, filePath)
+     |      save checkpoint
+     |      
+     |      Parameters
+     |              filePath : path of file where saved
+     |  
+     |  scatterPlot(self, ds1, ds2)
+     |      scatter plots data
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |  
+     |  setVerbose(self, verbose)
+     |      sets verbose
+     |      
+     |      Parameters
+     |              verbose : True for verbosity
+     |  
+     |  showNames(self)
+     |      lists data set names
+     |  
+     |  testDistrAnderson(self, ds, dist, sigLev=0.05)
+     |      Anderson test for normal, expon, logistic, gumbel, gumbel_l, gumbel_r
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              dist: type of distribution
+     |              sigLev: statistical significance level
+     |  
+     |  testNormalDagast(self, ds, sigLev=0.05)
+     |      D’Agostino’s K square  normalcy test
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testNormalJarqBera(self, ds, sigLev=0.05)
+     |      jarque bera normalcy test
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testNormalShapWilk(self, ds, sigLev=0.05)
+     |      shapiro wilks normalcy test
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testSkew(self, ds, sigLev=0.05)
+     |      test skew wrt  normal distr
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testStationaryAdf(self, ds, regression, autolag, sigLev=0.05)
+     |      Adf stationary test null hyp not stationary
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              regression: constant and trend order to include in regression
+     |              autolag: method to use when automatically determining the lag
+     |              sigLev: statistical significance level
+     |  
+     |  testStationaryKpss(self, ds, regression, nlags, sigLev=0.05)
+     |      Kpss stationary test null hyp  stationary
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              regression: constant and trend order to include in regression
+     |              nlags : no of lags
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleAnderson(self, ds1, ds2, sigLev=0.05)
+     |      Anderson 2 sample statistic     
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleCvm(self, ds1, ds2, sigLev=0.05)
+     |      2 sample cramer von mises
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleEs(self, ds1, ds2, sigLev=0.05)
+     |      Epps Singleton 2 sample statistic       
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleFriedman(self, ds1, ds2, ds3, sigLev=0.05)
+     |      Friedman 2 sample statistic     
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleKs(self, ds1, ds2, sigLev=0.05)
+     |      Kolmogorov Sminov 2 sample statistic    
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleKw(self, ds1, ds2, sigLev=0.05)
+     |      Kruskal-Wallis 2 sample statistic       
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleMedMood(self, ds1, ds2, sigLev=0.05)
+     |      Mood 2 sample median statistic  
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleMw(self, ds1, ds2, sigLev=0.05)
+     |      Mann-Whitney  2 sample statistic
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleScaleAb(self, ds1, ds2, sigLev=0.05)
+     |      Ansari Bradley 2 sample scale statistic 
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleScaleMood(self, ds1, ds2, sigLev=0.05)
+     |      Mood 2 sample scale statistic   
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleStudent(self, ds1, ds2, sigLev=0.05)
+     |      student t 2 sample test
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleVarBartlet(self, ds1, ds2, sigLev=0.05)
+     |      Ansari Bradley 2 sample scale statistic 
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleVarFk(self, ds1, ds2, sigLev=0.05)
+     |      Fligner-Killeen 2 sample variance statistic     
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleVarLevene(self, ds1, ds2, sigLev=0.05)
+     |      Levene 2 sample variance statistic      
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleWasserstein(self, ds1, ds2)
+     |      Wasserstein 2 sample statistic  
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |  
+     |  testTwoSampleWilcox(self, ds1, ds2, sigLev=0.05)
+     |      Wilcoxon Signed-Rank 2 sample statistic
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleZa(self, ds1, ds2, sigLev=0.05)
+     |      Zhang-A 2 sample statistic      
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleZc(self, ds1, ds2, sigLev=0.05)
+     |      Zhang-C 2 sample statistic      
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  testTwoSampleZk(self, ds1, ds2, sigLev=0.05)
+     |      Zhang-K 2 sample statistic      
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              sigLev: statistical significance level
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+    
+    class DataSetMetaData(builtins.object)
+     |  DataSetMetaData(dtype)
+     |  
+     |  data set meta data
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, dtype)
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |  
+     |  addNote(self, note)
+     |      add note
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes defined here:
+     |  
+     |  dtypeBin = 3
+     |  
+     |  dtypeCat = 2
+     |  
+     |  dtypeNum = 1
+
+
+
+
 
 
 
