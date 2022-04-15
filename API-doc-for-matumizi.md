@@ -1,5 +1,13 @@
 # API Documentation for matumizi package
 
+Contains API documentation for the following 5 modules
+* util : generic utility function
+* multi : machine learning related utility functions
+* sampler : sampling from various parametric and non parametric statistical distribution
+* stats : statistics related utility functions
+* daexp : various kinds of data exploration
+
+
 ## Documentation for util module
 
 
