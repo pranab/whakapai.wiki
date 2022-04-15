@@ -74,6 +74,7 @@ CLASSES
      |      list of weak references to the object (if defined)
 
 FUNCTIONS
+
     addToKeyedCounter(dCounter, key, count=1)
         add to to keyed counter
         
@@ -2485,6 +2486,7 @@ CLASSES
      |      list of weak references to the object (if defined)
 
 FUNCTIONS
+
     addNoiseCat(value, values, noise)
         add noise to categorical value i.e with some probability change value
         
