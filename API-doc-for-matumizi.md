@@ -2874,6 +2874,7 @@ CLASSES
      |      list of weak references to the object (if defined)
 
 FUNCTIONS
+
     basicStat(ldata)
         mean and std dev
         
