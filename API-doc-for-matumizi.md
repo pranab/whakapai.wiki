@@ -6,6 +6,7 @@ Contains API documentation for the following 5 modules
 * sampler : sampling from various parametric and non parametric statistical distribution
 * stats : statistics related utility functions
 * daexp : various kinds of data exploration
+* mcsim : monte carlo simulation
 
 
 ## Documentation for util module
@@ -3859,6 +3860,271 @@ CLASSES
      |  
      |  dtypeNum = 1
 
+## Documentation for mcsim module
+
+NAME
+    matumizi.mcsim
+
+CLASSES
+    builtins.object
+        MonteCarloSimulator
+    
+    class MonteCarloSimulator(builtins.object)
+     |  MonteCarloSimulator(numIter, callback, logFilePath, logLevName)
+     |  
+     |  monte carlo simulator for intergation, various statistic for complex fumctions
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, numIter, callback, logFilePath, logLevName)
+     |      constructor
+     |      
+     |      Parameters
+     |              numIter :num of iterations
+     |              callback : call back method
+     |              logFilePath : log file path
+     |              logLevName : log level
+     |  
+     |  cumDistr(self, tailStart, tailEnd, numIntPoints)
+     |      cumulative distribution at tail
+     |      
+     |      Parameters
+     |              tailStart : tail start
+     |              tailEnd : tail end
+     |              numIntPoints : no of interpolation points
+     |  
+     |  drawHist(self, myTitle, myXlabel, myYlabel)
+     |      draw histogram
+     |      
+     |      Parameters
+     |              myTitle : title
+     |              myXlabel : label for x
+     |              myYlabel : label for y
+     |  
+     |  getCritValue(self, pvalue)
+     |      critical value for probabaility threshold
+     |      
+     |      Parameters
+     |              pvalue : pvalue
+     |  
+     |  getIntegral(self, bounds)
+     |      integral
+     |      
+     |      Parameters
+     |              bounds :  bound on sum
+     |  
+     |  getLowerTailStat(self, zvalue, numIntPoints=50)
+     |      get lower tail stat
+     |      
+     |      Parameters
+     |              zvalue : zscore upper bound 
+     |              numIntPoints : no of interpolation point for cum distribution
+     |  
+     |  getMax(self)
+     |      get max
+     |  
+     |  getMean(self)
+     |      get average
+     |  
+     |  getMedian(self)
+     |      get average
+     |  
+     |  getMin(self)
+     |      get min
+     |  
+     |  getOutput(self)
+     |      get raw output
+     |  
+     |  getPercentile(self, cvalue)
+     |      percentile
+     |      
+     |      Parameters
+     |              cvalue : value for percentile
+     |  
+     |  getStdDev(self)
+     |      get std dev
+     |  
+     |  getSum(self)
+     |      get sum
+     |  
+     |  getUpperTailStat(self, zvalue, numIntPoints=50)
+     |      upper tail stat
+     |      
+     |      Parameters
+     |              zvalue : zscore upper bound 
+     |              numIntPoints : no of interpolation point for cum distribution
+     |  
+     |  interpolateCritValues(self, reqConf, cvaCounts, lowertTail, tailStart, tailEnd)
+     |      interpolate for spefici confidence limits
+     |      
+     |      Parameters
+     |              reqConf : confidence level values
+     |              cvaCounts : cum values
+     |              lowertTail : True if lower tail
+     |              tailStart ; tail start
+     |              tailEnd : tail end
+     |  
+     |  registerBernoulliTrialSampler(self, pr)
+     |      bernoulli trial sampler
+     |      
+     |      Parameters
+     |              pr : probability
+     |  
+     |  registerCustomSampler(self, sampler)
+     |      permutation sampler with values
+     |      
+     |      Parameters
+     |              sampler : sampler with sample() method
+     |  
+     |  registerDiscreteRejectSampler(self, xmin, xmax, step, *values)
+     |      disccrete int sampler
+     |      
+     |      Parameters
+     |              xmin : min  value
+     |              xmax : max  value
+     |              step : discrete step
+     |              values : distr values
+     |  
+     |  registerExtraArgs(self, *args)
+     |      extra args
+     |      
+     |      Parameters
+     |              args : extra argument list
+     |  
+     |  registerGammaSampler(self, shape, scale)
+     |      gamma sampler using numpy
+     |      
+     |      Parameters
+     |              shape : shape
+     |              scale : scale
+     |  
+     |  registerGaussianSampler(self, mean, sd)
+     |      gaussian sampler
+     |      
+     |      Parameters
+     |              mean : mean
+     |              sd : std deviation
+     |  
+     |  registerJointNonParamRejectSampler(self, xmin, xbinWidth, xnbin, ymin, ybinWidth, ynbin, *values)
+     |      joint nonparametric sampler
+     |      
+     |      Parameters
+     |              xmin : min  value for x
+     |              xbinWidth : bin width for x
+     |              xnbin : no of bins for x
+     |              ymin : min  value for y
+     |              ybinWidth : bin width for y
+     |              ynbin : no of bins for y
+     |              values : distr values
+     |  
+     |  registerLogNormalSampler(self, mean, sd)
+     |      log normal sampler using numpy
+     |      
+     |      Parameters
+     |              mean : mean
+     |              sd : std deviation
+     |  
+     |  registerMultiVarNormalSampler(self, numVar, *values)
+     |      multi var gaussian sampler using numpy
+     |      
+     |      Parameters
+     |              numVar : no of variables
+     |              values : numVar mean values followed by numVar x numVar values for covar matrix
+     |  
+     |  registerNonParametricSampler(self, minv, binWidth, *values)
+     |      nonparametric sampler
+     |      
+     |      Parameters
+     |              xmin : min  value
+     |              binWidth : bin width
+     |              values : distr values
+     |  
+     |  registerNormalSampler(self, mean, sd)
+     |      gaussian sampler using numpy
+     |      
+     |      Parameters
+     |              mean : mean
+     |              sd : std deviation
+     |  
+     |  registerNormalSamplerWithTrendCycle(self, mean, stdDev, trend, cycle, step=1)
+     |      normal sampler with trend and cycle
+     |      
+     |      Parameters
+     |              mean : mean
+     |              stdDev : std deviation
+     |              dmean : trend delta
+     |              cycle : cycle values wrt base mean
+     |              step : adjustment step for cycle and trend
+     |  
+     |  registerParetoSampler(self, mode, shape)
+     |      pareto sampler using numpy
+     |      
+     |      Parameters
+     |              mode : mode
+     |              shape : shape
+     |  
+     |  registerPoissonSampler(self, rateOccur, maxSamp)
+     |      poisson sampler
+     |      
+     |      Parameters
+     |              rateOccur : rate of occurence
+     |              maxSamp : max limit on no of samples
+     |  
+     |  registerRangePermutationSampler(self, minv, maxv, *numShuffles)
+     |      permutation sampler with range
+     |      
+     |      Parameters
+     |              minv : min of range
+     |              maxv : max of range
+     |              numShuffles : no of shuffles or range of no of shuffles
+     |  
+     |  registerTriangularSampler(self, min, max, vertexValue, vertexPos=None)
+     |      triangular sampler
+     |      
+     |      Parameters
+     |              xmin : min  value
+     |              xmax : max  value
+     |              vertexValue : distr value at vertex
+     |              vertexPos : vertex pposition
+     |  
+     |  registerUniformSampler(self, minv, maxv)
+     |      uniform sampler
+     |      
+     |      Parameters
+     |              minv : min value
+     |              maxv : max value
+     |  
+     |  registerValuesPermutationSampler(self, values, *numShuffles)
+     |      permutation sampler with values
+     |      
+     |      Parameters
+     |              values : list data
+     |              numShuffles : no of shuffles or range of no of shuffles
+     |  
+     |  replSampler(self, iter)
+     |      replace samper for this iteration
+     |      
+     |      Parameters
+     |              iter : iteration number
+     |  
+     |  run(self)
+     |      run simulator
+     |  
+     |  setOutput(self, values)
+     |      set raw output
+     |      
+     |      Parameters
+     |              values : output values
+     |  
+     |  setSampler(self, var, iter, sampler)
+     |      set sampler for some variable when iteration reaches certain point
+     |      
+     |      Parameters
+     |              var : sampler index
+     |              iter : iteration count
+     |              sampler : new sampler
+     |  
+     |  ----------------------------------------------------------------------
 
 
 
