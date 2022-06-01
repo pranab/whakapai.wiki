@@ -2903,11 +2903,13 @@ FUNCTIONS
 
 ## Documentation for daexp module
 
+Help on module matumizi.daexp in matumizi:
+
 NAME
     matumizi.daexp
 
 DESCRIPTION
-Data exploration 
+    Data exploration
 
 CLASSES
     builtins.object
@@ -3065,6 +3067,14 @@ CLASSES
      |              ds: data set name or list or numpy array
      |              doPlot: true if plotting needed
      |  
+     |  getAllNumMutualInfo(self, ds1, ds2, nbins=20)
+     |      get mutual information for both numeric data
+     |      
+     |      Parameters
+     |              ds1: data set name or list or numpy array
+     |              ds2: data set name or list or numpy array
+     |              nbins: num of bins
+     |  
      |  getAnovaCorr(self, ds1, ds2, grByCol, sigLev=0.05)
      |      anova correlation for  numerical categorical    
      |      
@@ -3094,6 +3104,12 @@ CLASSES
      |      Parameters
      |              ds: data set name or list or numpy array
      |  
+     |  getCatAlphaCharCountStats(self, ds)
+     |      gets alphabetic char count stats
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
      |  getCatAlphaCharCounts(self, ds)
      |      gets alphabetic char count list
      |      
@@ -3112,11 +3128,30 @@ CLASSES
      |      Parameters
      |              ds: data set name or list or numpy array
      |  
+     |  getCatCharCountStats(self, ds, ch)
+     |      gets specified char ocuurence count stats
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              ch : character
+     |  
      |  getCatData(self, ds)
      |      get categorical data
      |      
      |      Parameters
      |              ds : data set name or list  with data
+     |  
+     |  getCatFldLenStats(self, ds)
+     |      gets field length stats
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatNumCharCountStats(self, ds)
+     |      gets numeric char count stats
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
      |  
      |  getCatNumCharCounts(self, ds)
      |      gets numeric char count list
@@ -3126,6 +3161,18 @@ CLASSES
      |  
      |  getCatNumValueCounts(self, ds)
      |      gets numeric value count
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatSpecialCharCountStats(self, ds)
+     |      gets special char count stats
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |  
+     |  getCatSpecialCharCounts(self, ds)
+     |      gets special char count list
      |      
      |      Parameters
      |              ds: data set name or list or numpy array
@@ -3151,6 +3198,22 @@ CLASSES
      |      Parameters
      |              ds1: data set name or list or numpy array
      |              ds2: data set name or list or numpy array
+     |  
+     |  getCondMutInfoMaxFeatures(self, fdst, tdst, nfeatures, nbins=20)
+     |      get top n features based on condition mutual information maximization algorithm
+     |      
+     |      Parameters
+     |              fdst: list of pair of data set name or list or numpy array and data type
+     |              tdst: target data set name or list or numpy array and data type (cat for classification num for regression)
+     |              nfeatures : desired no of features
+     |              nbins : no of bins for numerical data
+     |  
+     |  getCondMutualInfo(self, dst, nbins=20)
+     |      get conditional  mutiual information between 2 data sets,any combination numerical and categorical
+     |      
+     |      Parameters
+     |              dst : data source , data type, data source , data type, data source , data type
+     |              nbins : num of bins
      |  
      |  getCovar(self, *dsl)
      |      gets covariance
@@ -3192,7 +3255,7 @@ CLASSES
      |              order: order of difference
      |              doPlot : True for plot
      |  
-     |  getEntropy(self, ds, nbins=10)
+     |  getEntropy(self, ds, nbins=20)
      |      get entropy
      |      
      |      Parameters
@@ -3200,7 +3263,7 @@ CLASSES
      |              nbins: num of bins
      |  
      |  getExtremeValue(self, ds, ensamp, nsamp, polarity, doPlotDistr, nbins=20)
-     |      get histogram
+     |      get extreme values
      |      
      |      Parameters
      |              ds: data set name or list or numpy array
@@ -3239,12 +3302,13 @@ CLASSES
      |              ds: data set name or list or numpy array
      |              cvalue: condition value
      |  
-     |  getGroupByData(self, ds, gds)
+     |  getGroupByData(self, ds, gds, gdtypeCat, numBins=20)
      |      group by 
      |      
      |      Parameters
      |              ds: data set name or list or numpy array
      |              gds: group by data set name or list or numpy array
+     |              gdtpe : group by data type
      |  
      |  getHurstExp(self, ds, kind, doPlot=True)
      |      gets Hurst exponent of time series
@@ -3253,6 +3317,24 @@ CLASSES
      |              ds: data set name or list or numpy array
      |              kind: kind of data change, random_walk, price
      |              doPlot: True for plot
+     |  
+     |  getInteractCapFeatures(self, fdst, tdst, nfeatures, nbins=20)
+     |      get top n features based on interaction capping algorithm
+     |      
+     |      Parameters
+     |              fdst: list of pair of data set name or list or numpy array and data type
+     |              tdst: target data set name or list or numpy array and data type (cat for classification num for regression)
+     |              nfeatures : desired no of features
+     |              nbins : no of bins for numerical data
+     |  
+     |  getJointMutInfoFeatures(self, fdst, tdst, nfeatures, nbins=20)
+     |      get top n features based on joint mutual infoormation   algorithm
+     |      
+     |      Parameters
+     |              fdst: list of pair of data set name or list or numpy array and data type
+     |              tdst: target data set name or list or numpy array and data type (cat for classification num for regression)
+     |              nfeatures : desired no of features
+     |              nbins : no of bins for numerical data
      |  
      |  getKendalRankCorr(self, ds1, ds2, sigLev=0.05)
      |      kendall’s tau, a correlation measure for ordinal data
@@ -3284,7 +3366,7 @@ CLASSES
      |              ds: data set name or list or numpy array
      |              wsize : window size
      |  
-     |  getMaxRelMinRedFeatures(self, fdst, tdst, nfeatures, nbins=10)
+     |  getMaxRelMinRedFeatures(self, fdst, tdst, nfeatures, nbins=20)
      |      get top n features based on max relevance and min redudancy     algorithm
      |      
      |      Parameters
@@ -3293,13 +3375,24 @@ CLASSES
      |              nfeatures : desired no of features
      |              nbins : no of bins for numerical data
      |  
-     |  getMutualInfo(self, ds1, ds2, nbins=10)
-     |      get mutual information
+     |  getMutInfoFeatures(self, fdst, tdst, nfeatures, algo, nbins=20)
+     |      get top n features based on various mutual information  based algorithm
+     |      ref: Conditional ikelihood maximisation : A unifying framework for information 
+     |      theoretic feature selection, Gavin Brown
      |      
      |      Parameters
-     |              ds1: data set name or list or numpy array
-     |              ds2: data set name or list or numpy array
-     |              nbins: num of bins
+     |              fdst: list of pair of data set name or list or numpy array and data type
+     |              tdst: target data set name or list or numpy array and data type (cat for classification num for regression)
+     |              nfeatures : desired no of features
+     |              algo: mi based feature selection algorithm
+     |              nbins : no of bins for numerical data
+     |  
+     |  getMutualInfo(self, dst, nbins=20)
+     |      get mutiual information between 2 data sets,any combination numerical and categorical
+     |      
+     |      Parameters
+     |              dst : data source , data type, data source , data type
+     |              nbins : num of bins
      |  
      |  getNotes(self, ds)
      |      get data
@@ -3313,7 +3406,7 @@ CLASSES
      |      Parameters
      |              ds : data set name or list or numpy array with data
      |  
-     |  getNumCatMutualInfo(self, nds, cds, nbins=10)
+     |  getNumCatMutualInfo(self, nds, cds, nbins=20)
      |      get mutiual information between numeric and categorical data
      |      
      |      Parameters
@@ -3354,6 +3447,14 @@ CLASSES
      |      Parameters
      |              nu : upper bound on the fraction of training errors and a lower bound of the fraction of support vectors
      |              dsl: list of data set name or list or numpy array
+     |  
+     |  getOutliersWithZscore(self, ds, zthreshold, stats=None)
+     |      gets outliers using zscore
+     |      
+     |      Parameters
+     |              ds: data set name or list or numpy array
+     |              zthreshold : z score threshold
+     |              stats : tuple cintaining mean and std dev
      |  
      |  getParAutoCorr(self, ds, lags, alpha=0.05)
      |      gets partial auts correlation
@@ -3401,7 +3502,7 @@ CLASSES
      |              slope : regression slope
      |              intercept : regressiob intercept
      |  
-     |  getRelEntropy(self, ds1, ds2, nbins=10)
+     |  getRelEntropy(self, ds1, ds2, nbins=20)
      |      get relative entropy or KL divergence
      |      
      |      Parameters
@@ -3859,6 +3960,7 @@ CLASSES
      |  dtypeCat = 2
      |  
      |  dtypeNum = 1
+
 
 ## Documentation for mcsim module
 
